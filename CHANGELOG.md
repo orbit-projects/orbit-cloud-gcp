@@ -6,6 +6,7 @@ All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-
 
 - Clarify that the Protobuf dependency is used by the Google client adapter and does not imply a
   Core process-host integration.
+- Document the supported Python 3.11–3.14 range.
 
 ## 0.1.0a1
 

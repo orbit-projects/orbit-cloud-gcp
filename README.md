@@ -5,6 +5,8 @@ Lists Google Cloud resources from a project, folder, or organization with the as
 This is the `Cloud Asset Inventory `SearchAllResources` API` adapter for the provider-neutral [`orbit-cloud`](https://github.com/orbit-projects/orbit-cloud) capability. It performs **read-only inventory**. It never provisions, modifies, or deletes cloud resources.
 
 **Status:** unpublished v0.1.0-alpha review candidate. Contract tests use fake SDK clients and need no cloud credentials. No hosted CI, live-provider, production, support, or release-readiness claim is implied.
+The package supports Python 3.11 through 3.14; see the [changelog](CHANGELOG.md) when upgrading
+this alpha adapter.
 
 ## Install
 
