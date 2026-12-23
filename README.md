@@ -48,9 +48,8 @@ Resource identifiers and names may be sensitive. Orbit deliberately omits raw pr
 
 `google-cloud-asset` provides an asynchronous GAPIC client. The adapter is network-I/O-bound; no separate Go/Rust runtime or SDK is included without a measured use case.
 
-The adapter uses Protobuf 7, which is also supported by Core's optional
-`process-plugins` extra. This keeps Google Cloud inventory and process-hosted plugins
-installable in the same application environment.
+The adapter imports Protobuf messages from Google's generated client types and declares that
+runtime dependency explicitly. This does not imply that Orbit Core provides a process-plugin host.
 
 The Python adapter is the baseline implementation. Native language alternatives require contract conformance and representative evidence before they are recommended.
 
