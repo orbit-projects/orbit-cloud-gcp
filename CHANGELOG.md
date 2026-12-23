@@ -2,6 +2,11 @@
 
 All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-alpha; APIs may change before a stable release.
 
+## Unreleased
+
+- Clarify that the Protobuf dependency is used by the Google client adapter and does not imply a
+  Core process-host integration.
+
 ## 0.1.0a1
 
 - Initial asynchronous, read-only adapter for the `orbit-cloud` inventory contract.
