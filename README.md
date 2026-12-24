@@ -10,8 +10,10 @@ this alpha adapter.
 
 ## Install
 
+From the Orbit workspace root, install the capability and Google Cloud adapter:
+
 ```bash
-python -m pip install orbit-cloud orbit-cloud-gcp
+python -m pip install -e ./orbit-cloud -e ./orbit-cloud-gcp
 ```
 
 ## Use
