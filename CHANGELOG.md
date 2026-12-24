@@ -4,6 +4,8 @@ All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-
 
 ## Unreleased
 
+- Document local workspace installation because the Cloud capability and Google Cloud adapter are
+  not available on public PyPI.
 - Clarify that the Protobuf dependency is used by the Google client adapter and does not imply a
   Core process-host integration.
 - Document the supported Python 3.11–3.14 range.
