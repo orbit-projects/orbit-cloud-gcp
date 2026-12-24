@@ -29,8 +29,9 @@ hosted CI.
 Before publishing a release, verify the candidate source, API dependency set, and package artifacts:
 
 - Require hosted Python 3.11–3.14 CI, dependency audit, and wheel/source builds on the release
-  commit. Inspect metadata and contents, including the Google generated message dependencies; local
-  fake-client results do not establish hosted or service evidence.
+  commit. CI installs each archive into a separate temporary target without resolving dependencies
+  and verifies imports from both. Inspect metadata and contents, including the Google generated
+  message dependencies; local fake-client results do not establish hosted or service evidence.
 - Check supported `google-cloud-asset`, `google-api-core`, and Protobuf ranges against the
   asynchronous `SearchAllResources` request/response and pagination APIs used by the adapter.
   Keep declared dependencies and the generated-client compatibility evidence aligned.
