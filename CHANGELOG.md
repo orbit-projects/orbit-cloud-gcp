@@ -4,6 +4,8 @@ All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-
 
 ## Unreleased
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Document local workspace installation because the Cloud capability and Google Cloud adapter are
   not available on public PyPI.
 - Clarify that the Protobuf dependency is used by the Google client adapter and does not imply a
