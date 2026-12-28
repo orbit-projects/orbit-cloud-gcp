@@ -45,6 +45,7 @@ The provider owns its async client and closes it during `aclose()`. Calls are bo
 Enable the Cloud Asset Inventory API and grant the workload identity `cloudasset.assets.searchAllResources` on the requested project, folder, or organization. The adapter uses Google Application Default Credentials; no credential JSON is accepted in package configuration.
 
 Cloud Asset Inventory only returns supported/searchable resource types and data visible to the identity. Inventory can be delayed by the provider. The adapter requests only resource name, type, display name, and location fields; it does not expose raw attributes, IAM policy documents, labels, or tags.
+Pages set `partial=True` when Google reports scopes it could not search; an empty result page does not mean the requested scope was fully covered.
 
 Resource identifiers and names may be sensitive. Orbit deliberately omits raw provider payloads. Do not log resource IDs, scopes, or continuation tokens unless your data handling policy permits it.
 

@@ -20,7 +20,9 @@ The common resource type filters map to `asset_types`; locations map to a Cloud 
 location expression. Pass the returned page token only with the same scope, resource types,
 locations, and page size. The cursor is opaque, provider-specific, and may expire. Do not log or
 rewrite it. Cloud Asset Inventory returns only supported and searchable asset types visible to the
-identity; indexing delay and scope permissions can make results incomplete.
+identity; indexing delay and scope permissions can make results incomplete. The adapter sets
+`partial=True` when the response reports unreachable scopes. Treat that flag as incomplete coverage,
+even when the returned resource list is empty.
 
 ## Timeouts and lifecycle
 

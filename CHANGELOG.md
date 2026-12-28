@@ -11,6 +11,7 @@ All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-
 - Clarify that the Protobuf dependency is used by the Google client adapter and does not imply a
   Core process-host integration.
 - Document the supported Python 3.11–3.14 range.
+- Mark inventory pages partial when Cloud Asset Inventory reports unreachable scopes.
 
 ## 0.1.0a1
 

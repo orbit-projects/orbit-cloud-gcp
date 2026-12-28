@@ -174,6 +174,9 @@ class GCPCloudInventory:
         if response_page is None:
             return CloudInventoryPage(resources=())
         try:
+            unreachable = tuple(response_page.unreachable)
+            if any(not isinstance(scope, str) for scope in unreachable):
+                raise ValueError("invalid unreachable scopes")
             resources = tuple(
                 CloudResource(
                     provider="gcp",
@@ -185,7 +188,11 @@ class GCPCloudInventory:
                 for asset in response_page.results
             )
             token = response_page.next_page_token or None
-            return CloudInventoryPage(resources=resources, next_page_token=token)
+            return CloudInventoryPage(
+                resources=resources,
+                next_page_token=token,
+                partial=bool(unreachable),
+            )
         except (AttributeError, TypeError, ValueError):
             raise CloudOperationError(
                 "invalid-response", "Google Cloud inventory returned invalid resource metadata."
