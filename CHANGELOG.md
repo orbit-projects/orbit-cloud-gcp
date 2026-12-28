@@ -4,6 +4,7 @@ All notable changes to `orbit-cloud-gcp` are recorded here. This project is pre-
 
 ## Unreleased
 
+- Remove stale local test, lint, type-check, and build results from the development guide.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Document local workspace installation because the Cloud capability and Google Cloud adapter are
