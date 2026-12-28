@@ -52,6 +52,7 @@ class FakeClient:
                 )
             ],
             next_page_token="opaque-google-token",
+            unreachable=[],
         )
         self.failure: Exception | None = None
         self.closed = False
@@ -96,10 +97,23 @@ async def test_inventory_maps_query_and_returns_bounded_resource_page() -> None:
     assert page.resources[0].provider == "gcp"
     assert page.resources[0].name == "web"
     assert page.next_page_token == "opaque-google-token"
+    assert page.partial is False
     assert "opaque-google-token" not in repr(page)
     assert client.entered == 1
     await provider.aclose()
     assert client.closed
+
+
+@pytest.mark.asyncio
+async def test_unreachable_scopes_mark_inventory_page_partial() -> None:
+    client = FakeClient()
+    client.response.unreachable = ["folders/456"]
+    provider = GCPCloudInventory(client_factory=lambda: client)
+
+    page = await provider.list_resources(CloudInventoryQuery(scope="organizations/123"))
+
+    assert page.partial is True
+    await provider.aclose()
 
 
 @pytest.mark.asyncio
